@@ -1,0 +1,81 @@
+{
+ "signal": [
+  {
+   "name": "clk",
+   "wave": "p............."
+  },
+  [
+   "CPU",
+   {
+    "name": "valid",
+    "wave": "01.0..1.0.1.0."
+   },
+   {
+    "name": "addr",
+    "wave": "x3.x..4.x.5.x.",
+    "data": [
+     "CSM_N",
+     "CMD",
+     "STATUS"
+    ]
+   },
+   {
+    "name": "wstrb",
+    "wave": "x3.x..4.x.0.x.",
+    "data": [
+     "1111",
+     "1111"
+    ]
+   },
+   {
+    "name": "wdata",
+    "wave": "x3.x..4.x.....",
+    "data": [
+     "0D0D09",
+     "MATCH"
+    ]
+   },
+   {
+    "name": "ready",
+    "wave": "0.10...10..10."
+   },
+   {
+    "name": "rdata",
+    "wave": "x..........5x.",
+    "data": [
+     "busy"
+    ]
+   }
+  ],
+  {},
+  [
+   "engine",
+   {
+    "name": "sel",
+    "wave": "01.0..1.0.1.0."
+   },
+   {
+    "name": "start",
+    "wave": "0......10....."
+   },
+   {
+    "name": "busy",
+    "wave": "0.......1....."
+   },
+   {
+    "name": "state",
+    "wave": "2.......3.....",
+    "data": [
+     "IDLE",
+     "MATCH: ROTATE"
+    ]
+   }
+  ]
+ ],
+ "config": {
+  "hscale": 1.25
+ },
+ "head": {
+  "tick": 0
+ }
+}

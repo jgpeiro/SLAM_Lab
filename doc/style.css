@@ -1,0 +1,99 @@
+/* SLAM Lab detailed design document: page layout and type (as the Diffusion Policy Lab document) */
+@page {
+  size: A4;
+  margin: 30mm 19mm 26mm 44mm;
+  @top-left { width: 50%; content: "SLAM Lab: Detailed Design Document"; font: 8.5pt Roboto; color: #C51A4A;
+              vertical-align: bottom; padding-bottom: 2.6mm; border-bottom: 1.3pt solid #C51A4A; }
+  @top-center { content: none; }
+  @top-right { width: 50%; text-align: right; content: string(chapter); font: 8.5pt Roboto; color: #6B7073; vertical-align: bottom;
+               padding-bottom: 2.6mm; border-bottom: 1.3pt solid #C51A4A; }
+  @bottom-left { width: 50%; content: string(section); font: 8pt Roboto; color: #C51A4A; vertical-align: top;
+                 padding-top: 2.6mm; border-top: 1.3pt solid #C51A4A; }
+  @bottom-center { content: none; }
+  @bottom-right { width: 50%; text-align: right; content: counter(page); font: bold 8.5pt Roboto; color: #C51A4A; vertical-align: top;
+                  padding-top: 2.6mm; border-top: 1.3pt solid #C51A4A; }
+}
+@page cover { margin: 0; background: #C51A4A;
+  @top-left { content: none; border: 0 } @top-center { content: none; border: 0 } @top-right { content: none; border: 0 }
+  @bottom-left { content: none; border: 0 } @bottom-center { content: none; border: 0 } @bottom-right { content: none; border: 0 } }
+@page front { @top-right { content: ""; } }
+
+html { font-family: Roboto; font-size: 9.6pt; line-height: 1.58; color: #222; }
+body { margin: 0; }
+p { margin: 0 0 2.6mm 0; text-align: justify; hyphens: auto; }
+a { color: #C51A4A; text-decoration: none; }
+code, .mono { font-family: "Roboto Mono"; font-size: 8.4pt; color: #C51A4A; }
+b, strong { font-weight: 700; }
+
+/* cover */
+.cover { page: cover; position: relative; height: 297mm; color: #fff; }
+.cover .top { position: absolute; left: 13mm; top: 14mm; font-size: 8pt; }
+.cover .top b { font-weight: 700; }
+.cover h1.title { position: absolute; left: 33mm; top: 52mm; width: 150mm; margin: 0; font: 700 30pt/1.13 "Roboto Slab";
+                  color: #fff; string-set: none; }
+.cover .sub { position: absolute; left: 33mm; top: 101mm; width: 150mm; font: 300 15pt/1.42 Roboto; }
+.cover .art { position: absolute; left: 22mm; top: 150mm; width: 170mm; }
+.cover .foot { position: absolute; left: 13mm; right: 13mm; bottom: 14mm; font-size: 8pt; }
+.cover .foot span { float: right; }
+
+/* headings */
+h1 { font: 700 21pt/1.2 "Roboto Slab"; margin: 0 0 7mm 0; page-break-before: always; string-set: chapter content(), section content(); }
+h1.front { string-set: chapter "", section ""; }
+h2 { font: 700 13pt/1.25 Roboto; margin: 7mm 0 3mm 0; string-set: section content(); page-break-after: avoid; }
+h3 { font: 700 10.5pt/1.3 Roboto; margin: 5mm 0 2mm 0; page-break-after: avoid; }
+h1 + h2 { margin-top: 2mm; }
+
+/* figures and tables with captions in the left margin */
+figure { position: relative; margin: 3mm 0 5mm 0; page-break-inside: avoid; }
+figure svg { display: block; }
+figure img { display: block; width: 100%; }
+.cap { position: absolute; left: -36mm; width: 29mm; top: 0; font: 7.6pt/1.42 Roboto; color: #555; text-align: left; hyphens: auto; }
+.cap b { color: #222; font-weight: 700; }
+figure .cap { font-style: italic; }
+figure .cap b { font-style: normal; }
+.tbl { position: relative; margin: 3mm 0 5mm 0; }
+.tbl.keep { page-break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; line-height: 1.42; }
+th { background: #EDEFF1; text-align: left; font-weight: 700; padding: 1.5mm 2mm; border-bottom: 0.6pt solid #9AA0A6; }
+td { padding: 1.2mm 2mm; border-bottom: 0.5pt solid #D5D9DD; vertical-align: top; }
+td.m, th.m { font-family: "Roboto Mono"; font-size: 8pt; color: #C51A4A; white-space: nowrap; }
+td.r, th.r { text-align: right; }
+tr { page-break-inside: avoid; }
+
+/* notes, equations, code */
+.note { position: relative; border: 0.8pt solid #C51A4A; padding: 2.4mm 3mm 2.4mm 3mm; margin: 4mm 0; font-size: 9pt; page-break-inside: avoid; }
+.note .hd { font: 700 8pt Roboto; margin-bottom: 1mm; }
+.note .hd::before { content: "!"; display: inline-block; width: 3.8mm; height: 3.8mm; border-radius: 50%; background: #C51A4A;
+                    color: #fff; font: 700 7pt/3.8mm Roboto; text-align: center; margin-right: 1.6mm; }
+.note p:last-child { margin-bottom: 0; }
+.eq { margin: 2.5mm 0 3.5mm 8mm; font-size: 10pt; line-height: 1.7; }
+.eq i { font-family: Roboto; }
+pre { font-family: "Roboto Mono"; font-size: 7.3pt; line-height: 1.5; background: #F6F7F8; border-left: 1.5pt solid #C51A4A;
+      padding: 2.2mm 3mm; margin: 2.5mm 0 4mm 0; white-space: pre; color: #222; page-break-inside: avoid; }
+ul, ol { margin: 0 0 2.6mm 0; padding-left: 5mm; }
+li { margin-bottom: 1mm; text-align: justify; }
+
+/* about-this-document table and contents */
+table.meta td { border: 0; padding: 0.6mm 0; }
+table.meta td:first-child { font-weight: 700; width: 30mm; }
+.toc { font-size: 8.8pt; line-height: 1.55; }
+.toc a { color: #222; }
+.toc .c1 { font-weight: 700; margin-top: 2.2mm; }
+.toc .c2 { padding-left: 6mm; }
+.toc a::after { content: leader('.') target-counter(attr(href), page); color: #222; }
+.toc .c1 a::after { font-weight: 700; }
+.shots { display: block; }
+.shots img { width: 49%; display: inline-block; margin: 0 0 1.5mm 0; border: 0.5pt solid #C9CED3; }
+
+.ov { text-decoration: overline; }
+sub, sup { line-height: 0; }
+
+/* display equations: centred formula, number at the right */
+.eqn { display: flex; align-items: center; margin: 2.2mm 0 3.2mm 0; page-break-inside: avoid; }
+.eqn .f { flex: 1; text-align: center; }
+.eqn .f svg { display: inline-block; vertical-align: middle; max-width: 100%; height: auto; }
+.eqn .n { width: 12mm; text-align: right; font-size: 9pt; color: #555; }
+.where { font-size: 8.8pt; color: #333; margin: -1mm 0 3mm 0; }
+.status { display: inline-block; font: 700 7.4pt Roboto; padding: 0.3mm 1.6mm; border-radius: 1mm; color: #fff; background: #C51A4A; }
+td.c, th.c { text-align: center; }
+.small { font-size: 8.4pt; }

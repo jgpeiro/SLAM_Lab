@@ -1,0 +1,9 @@
+Info: 	        MULTALU18X18:       0/     24     0%
+Info: 	        MULTALU36X18:       0/     24     0%
+Info: 	           MULT36X36:       2/     12    16%
+Info: 	           MULT18X18:      22/     48    45%
+Info: 	             MULT9X9:      20/     96    20%
+Info: Max frequency for clock 'clk_sys': 78.07 MHz (PASS at 45.00 MHz)
+Info:     'u_soc.u_slam.u_csm.ppx_MULT18X18_DOUT_B_12_LUT4_F_I3_LUT3_F_I1_LUT4_F_I3[1]' is routed using segments.
+Info:     'u_soc.u_slam.u_csm.ppx_MULT18X18_DOUT_B_13_LUT4_F_I3_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_CIN_ALU_COUT_SUM_LUT3_F_I2_LUT4_F_1_I3_LUT3_F_2_I2_LUT3_F_1_I2_LUT4_I3_F[0]' is routed using segments.
+Info: Max frequency for clock 'clk_sys': 86.47 MHz (PASS at 45.00 MHz)

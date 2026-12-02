@@ -1,0 +1,40 @@
+@H_ABOUT
+SLAM Lab: localisation, mapping and active exploration on a Tang Primer 20K. A simulated robot with a LiDAR and odometry explores four worlds with four SLAM back-ends and three exploration policies (Active-SLAM paper list).
+The SLAM engine in the FPGA casts rays, updates the map, builds distance fields, matches scans and counts the map; the PicoRV32 runs the algorithms with its own floating-point unit.
+Pages: Explore, Match, State, Bench, Accel, Help.
+
+@H_CONTROLS
+Key1: next control (hold: next page). Key2: increase, press (hold: repeat). Key3: decrease (hold: repeat).
+Encoder: turn moves the ring; press edits a value (orange ring); hold: page tabs.
+SW0 demo tour, SW1 truth overlay, SW2 UART log (CSV, 115200 baud), SW3 fast Bench.
+LEDs: heartbeat, engine busy, run finished, loop closure.
+
+@H_SLAM
+The map: 128 x 96 cells of 6.25 cm with a log-odds L each. A beam makes the cells it crosses more likely free (-2) and its end more likely occupied (+3). Free: L <= -2, occupied: L >= 2.
+The odometry drifts; a back-end corrects the pose with the scan or the pillars, then the scan goes into the map at that pose.
+Layers: occupancy, error (red: false walls, orange: missed walls), distance field, entropy.
+
+@H_BACKENDS
+EKF: one Gaussian over pose and up to 12 landmarks, Mahalanobis gating.
+FastSLAM 2.0: 16 particles with landmark filters each, proposal with the detection, resampling below N eff 8.
+Grid: odometry, scan-to-map match (coarse and fine), fusion by the covariances.
+Graph: grid plus keyframes every 0.5 m, loop closures by a wide match, Gauss-Newton with conjugate gradients, map redrawn from the keyframes.
+Odometry, Oracle: no correction, known pose.
+
+@H_EXPLORE
+Frontiers: free cells next to unknown space, in clusters. Paths: breadth-first search on 2 x 2-cell blocks with 19 cm clearance, followed with pure pursuit.
+P1: nearest frontier. P2: information gain (GAIN job) x exp(-distance). P3: P2 divided by the expected D-opt uncertainty; above a threshold it goes back to known places (active loop closing).
+Stop: nothing left, entropy down less than 1 % in 100 steps, or the step budget.
+
+@H_MATCH
+Every second scan endpoint is put into the distance field and scored (255 on a wall). 9 rotations x 13 x 13 positions (1.5 deg, 3 cm), then 5 x 5 x 5 finer ones. The coarse scores give the covariance (Olson): sharp across walls, a ridge along a corridor.
+
+@H_ENGINE
+The engine runs jobs beside the CPU on its own memories: ray caster (SIMSCAN, INTEGRATE, GAIN), field builder (CLEAR, LFIELD), matcher (MATCH, 6 multipliers), statistics (STATS). The renderer reads the grid for the map layer. The CPU's FPU makes all float code bit-exact with the PC build.
+
+@H_WORLDS
+Rooms: corridor, five rooms, seven pillars. Loop: ring corridor round a block. Pillars: open hall, twelve pillars. Corridor: long corridor, side rooms, three pillars.
+
+@H_METRICS
+ATE: RMS position error. NEES: share of steps where the error fits the covariance. Coverage: reachable free cells mapped free. Accuracy: known cells right.
+Bench: back-ends or policies x worlds x seeds; the UART gets one CSV line per run with a CRC of poses and map, equal to the PC build's.
